@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bulldog Skaters is a two-player skateboard racing game across UGA campus, using a Wii Balance Board and Xbox Kinect.">
+  <meta name="theme-color" content="#080e1b">
+  <title>Bulldog Skaters</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #080e1b;
+      color: #f3f6ff;
+
+      --accent: #75acff;
+      --muted: #a4b1c9;
+      --line: #24324a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 2rem;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      padding: 1rem;
+      background: #132849;
+      z-index: 10;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .nav {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid #4675bb;
+      border-radius: 9px;
+      color: var(--accent);
+      font-size: 0.875rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding-block: 5.5rem 4.5rem;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 650;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-top: 1.5rem;
+      font-size: clamp(3.5rem, 7.7vw, 6.6rem);
+      line-height: 0.99;
+      letter-spacing: -0.065em;
+      font-weight: 650;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .byline {
+      margin-top: 1.6rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #426ba7;
+      border-radius: 7px;
+      background: #172a48;
+      color: #dceaff;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #203a61;
+    }
+
+    .section {
+      padding-block: 2.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+
+    .description {
+      min-height: 175px;
+      padding: 2rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(
+        120deg,
+        #121e32,
+        #0c1525
+      );
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .contributors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .contributor {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0e1829;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #172c4c;
+      border: 1px solid #2c4f80;
+      color: #a8ccff;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 550;
+    }
+
+    .contributor p {
+      margin-top: 0.4rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 2rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-block: 3.5rem 2rem;
+      }
+
+      h1 {
+        font-size: clamp(3.5rem, 13vw, 5.7rem);
+      }
+
+      .contributors {
+        grid-template-columns: 1fr;
+      }
+
+      .description {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        width: calc(100% - 2rem);
+      }
+
+      .nav-links {
+        gap: 0.8rem;
+        font-size: 0.875rem;
+      }
+
+      .brand {
+        font-size: 0.875rem;
+      }
+    }
+
+
+    .hero {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+    }
+
+    .teaser {
+      min-width: 0;
+      padding: 1.25rem;
+      background: #0e1829;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 22px 80px #00000035;
+    }
+
+    .teaser h2 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .teaser video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2010 / 1080;
+      background: #000;
+      border-radius: 8px;
+    }
+
+    .video-caption {
+      margin-top: .9rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+
+    .description p + p {
+      margin-top: 1rem;
+    }
+
+    .game-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      list-style: none;
+    }
+
+    .game-details li {
+      padding: .4rem .8rem;
+      background: #172a48;
+      border: 1px solid #2c4f80;
+      border-radius: 6px;
+      color: #bdd8ff;
+      font-size: .875rem;
+    }
+
+    .contributors {
+      align-items: start;
+    }
+
+    .contributor-luna {
+      display: block;
+    }
+
+    .contributor-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contributor-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 35%;
+      margin-top: 1.5rem;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .contributor .bio {
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .teaser {
+        max-width: 650px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .nav {
+        flex-wrap: wrap;
+        padding-block: 1.2rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="container">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">BS</span>
+        BULLDOG SKATERS
+      </a>
+
+      <div class="nav-links">
+        <a href="#description">The game</a>
+        <a href="#teaser">Teaser</a>
+        <a href="#contributors">Contributors</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Two players. One campus.</p>
+
+        <h1>Bulldog<span>Skaters.</span></h1>
+
+        <p class="byline">
+          Take the race to UGA. Hop on a skateboard and race a friend
+          across campus with a Wii Balance Board and Xbox Kinect.
+        </p>
+
+        <a class="button" href="#teaser">Watch the teaser</a>
+      </div>
+
+      <section class="teaser" id="teaser" aria-labelledby="teaser-heading">
+        <h2 id="teaser-heading">A first look at the race</h2>
+        <video controls playsinline preload="metadata" poster="./assets/teaser-poster.jpg" aria-label="Bulldog Skaters teaser video">
+          <source src="./assets/BulldogSkatersTeaser.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+          <a href="./assets/BulldogSkatersTeaser.mp4">Download the teaser</a>.
+        </video>
+        <p class="video-caption">Bulldog Skaters · Teaser</p>
+      </section>
+    </div>
+
+    <section
+      class="section"
+      id="description"
+      aria-labelledby="description-heading"
+    >
+      <div class="section-heading">
+        <h2 id="description-heading">Your campus. Your race.</h2>
+      </div>
+
+      <div class="description">
+        <p>Bulldog Skaters is a two-player skateboard racing game inspired by
+          Subway Surfers. Race one other player across the University of Georgia's
+          campus in a head-to-head ride through familiar surroundings.</p>
+        <p>A Wii Balance Board and Xbox Kinect bring your movement into the game,
+          turning the campus race into a physical, interactive experience.</p>
+        <ul class="game-details" aria-label="Game details">
+          <li>Two-player racing</li>
+          <li>UGA campus</li>
+          <li>Wii Balance Board</li>
+          <li>Xbox Kinect</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class="section"
+      id="contributors"
+      aria-labelledby="contributors-heading"
+    >
+      <div class="section-heading">
+        <h2 id="contributors-heading">The contributors</h2>
+      </div>
+
+      <ul class="contributors" role="list">
+        <li class="contributor">
+          <span class="avatar" aria-hidden="true">OO</span>
+          <div>
+            <h3>Olive Obianagha</h3>
+            <p>Project contributor</p>
+          </div>
+        </li>
+
+        <li class="contributor contributor-luna">
+          <div class="contributor-heading">
+            <span class="avatar" aria-hidden="true">LK</span>
+            <div>
+              <h3>Luna Kilpatrick</h3>
+              <p>Project contributor</p>
+            </div>
+          </div>
+          <img class="contributor-photo" src="./assets/Luna-21.jpg" alt="Luna Kilpatrick outdoors" width="2036" height="2043" loading="lazy">
+          <p class="bio">Hello! I'm Luna, a Computer Science student with a passion for making immersive web experiences by combining my love of art and technology.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Bulldog Skaters · Olive Obianagha &amp; Luna Kilpatrick</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
