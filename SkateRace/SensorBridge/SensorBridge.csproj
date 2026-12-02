@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SkateRace SensorBridge: reads the Xbox One Kinect (Kinect for Windows SDK 2.0) and Wii
+    Balance Boards (WiimoteLib) on the PC and streams them to the Quest headsets over Wi-Fi.
+
+    Build:   dotnet build -c Release
+    Without the Wii part (no WiimoteLib download):   dotnet build -c Release -p:WithWii=false
+    Without the Kinect part:                          dotnet build -c Release -p:WithKinect=false
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>SensorBridge</AssemblyName>
+    <RootNamespace>SkateRace.Bridge</RootNamespace>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <WithWii Condition="'$(WithWii)' == ''">true</WithWii>
+    <WithKinect Condition="'$(WithKinect)' == ''">true</WithKinect>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(WithWii)' == 'true'">
+    <DefineConstants>$(DefineConstants);WII</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WithWii)' == 'true'">
+    <PackageReference Include="WiimoteLib" Version="1.7.0" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(WithKinect)' == 'true'">
+    <DefineConstants>$(DefineConstants);KINECT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WithKinect)' == 'true'">
+    <!-- Installed by the Kinect for Windows SDK 2.0 (sets KINECTSDK20_DIR) -->
+    <Reference Include="Microsoft.Kinect">
+      <HintPath>$(KINECTSDK20_DIR)Assemblies\Microsoft.Kinect.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

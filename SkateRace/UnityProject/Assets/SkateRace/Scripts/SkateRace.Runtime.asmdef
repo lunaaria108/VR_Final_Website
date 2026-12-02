@@ -1,0 +1,29 @@
+{
+    "name": "SkateRace.Runtime",
+    "rootNamespace": "SkateRace",
+    "references": [
+        "Unity.Netcode.Runtime",
+        "Unity.Networking.Transport",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Multiplayer",
+        "Oculus.VR",
+        "VRM10",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        { "name": "com.meta.xr.sdk.core", "expression": "", "define": "SKATE_META_XR" },
+        { "name": "com.vrmc.vrm", "expression": "", "define": "SKATE_VRM" },
+        { "name": "com.unity.services.multiplayer", "expression": "", "define": "SKATE_UGS" },
+        { "name": "com.unity.inputsystem", "expression": "", "define": "SKATE_INPUTSYS" }
+    ],
+    "noEngineReferences": false
+}
